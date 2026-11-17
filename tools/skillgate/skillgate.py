@@ -1254,6 +1254,9 @@ def main(argv: list[str] | None = None) -> int:
     except GateError as exc:
         print(f"skillgate: {exc}", file=sys.stderr)
         return 2
+    except BrokenPipeError:  # output piped into head and the like
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        return 141
 
 
 if __name__ == "__main__":
