@@ -1,0 +1,38 @@
+name: Skill security
+
+# Scans the skills committed to this repository with the pinned SkillSpector.
+# A skill that is flagged and has no reviewed entry in the ledger fails the check.
+
+on:
+  pull_request:
+    paths:
+      - ".claude/skills/**"
+      - "security/skills-ledger.json"
+      - "tools/skillgate/**"
+      - ".github/workflows/skill-security.yml"
+  push:
+    branches: [main]
+    paths:
+      - ".claude/skills/**"
+      - "security/skills-ledger.json"
+      - "tools/skillgate/**"
+      - ".github/workflows/skill-security.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  skillgate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install SkillSpector (pinned commit)
+        run: python3 tools/skillgate/skillgate.py ensure
+
+      - name: Test the gate
+        run: python3 -m unittest discover -s tools/skillgate -v
+
+      - name: Scan skills in this repository
+        run: python3 tools/skillgate/skillgate.py audit --strict
