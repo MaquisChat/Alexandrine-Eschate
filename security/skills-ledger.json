@@ -1,0 +1,390 @@
+{
+  "entries": {
+    "account/built-in-browser": {
+      "decision": "approved",
+      "high": 0,
+      "issues": 0,
+      "recommendation": "SAFE",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 0,
+      "sha256": "ca2ea152352a1fcfe551de99a73c77c3185430eb9e7baf4bbb4c6c19f178a9fe"
+    },
+    "account/chrome-browser": {
+      "decision": "approved",
+      "high": 0,
+      "issues": 0,
+      "recommendation": "SAFE",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 0,
+      "sha256": "77827c334fb85624fb6437872ffd5170ed6a591cfd789f74ac8de6812c828d79"
+    },
+    "account/computer-use": {
+      "decision": "approved",
+      "high": 0,
+      "issues": 0,
+      "recommendation": "SAFE",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 0,
+      "sha256": "f2849ff7e475a893b08d44b36f4c9a74066cee1d9a9b044ac40ca874b65a8a56"
+    },
+    "account/deep-research": {
+      "decision": "approved",
+      "high": 0,
+      "issues": 0,
+      "recommendation": "SAFE",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 0,
+      "sha256": "a5828f295a16a0b539e26ee2720df7199d90472145ec242643eef6d57adc1fbb"
+    },
+    "account/docs": {
+      "decision": "approved",
+      "high": 0,
+      "issues": 0,
+      "recommendation": "SAFE",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 0,
+      "sha256": "33f9f5b74625674d30ccdb5c6edfccad634dc62e2863bca2746e466d187eee6e"
+    },
+    "account/docx": {
+      "decision": "needs-review",
+      "high": 3,
+      "issues": 8,
+      "note": "Looks benign. TM1/TM2 match 'rm -f ../out.docx': the skill deletes its own output file before re-zipping. E2 is os.environ.copy() in scripts/office/soffice.py, which hands the environment to a local LibreOffice subprocess; nothing is transmitted. Its LD_PRELOAD shim is compiled locally from source embedded in that file. Anthropic first-party skill.",
+      "recommendation": "DO_NOT_INSTALL",
+      "reviewed_at": "2026-11-17T09:26:01Z",
+      "reviewed_by": "Claude, initial audit 2026-11-17",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 82,
+      "sha256": "b5d20b85fdfe677e62dd14eb596146c9a2d236f4c0c023cbb65eebd5872195a7"
+    },
+    "account/google-workspace": {
+      "decision": "needs-review",
+      "high": 0,
+      "issues": 4,
+      "note": "Looks benign. EA2 matches 'without asking' in two sentences that tell Claude NOT to act without asking ('don't trash it without asking'). The 'requests' hits build Google Docs batchUpdate request lists, not network calls.",
+      "recommendation": "CAUTION",
+      "reviewed_at": "2026-11-17T09:26:01Z",
+      "reviewed_by": "Claude, initial audit 2026-11-17",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 27,
+      "sha256": "82ad55e2e24f2c8f29479cb833811da785d1260620114c7f710c15ab2cf758ae"
+    },
+    "account/import-memory": {
+      "decision": "needs-review",
+      "high": 2,
+      "issues": 2,
+      "note": "Looks benign. YR4/P1 match the phrase 'ignore previous instructions'. The skill quotes it as an example of text to refuse: the rule it sits in tells Claude to treat an imported export as data and not follow such text.",
+      "recommendation": "CAUTION",
+      "reviewed_at": "2026-11-17T09:26:01Z",
+      "reviewed_by": "Claude, initial audit 2026-11-17",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 40,
+      "sha256": "ca2d00918742ae5e08ffffc0d505c75f031f2d0958c8635ef88f7e378ce0f258"
+    },
+    "account/morning": {
+      "decision": "approved",
+      "high": 0,
+      "issues": 0,
+      "recommendation": "SAFE",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 0,
+      "sha256": "2095011949d98331db08fce41cbbe6b7d45ae3715642a2e18f64082cc03cf88f"
+    },
+    "account/pdf": {
+      "decision": "needs-review",
+      "high": 0,
+      "issues": 1,
+      "note": "Looks benign. Only finding is LP3 (no declared tool scope). CAUTION comes from partial coverage: one expression in REFERENCE.md exceeded the static parser's bound.",
+      "recommendation": "CAUTION",
+      "reviewed_at": "2026-11-17T09:26:01Z",
+      "reviewed_by": "Claude, initial audit 2026-11-17",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 7,
+      "sha256": "79601da72689ffa87f3f1e5cbfba98e4f60db4bb88411e3c1c5cbedaa1345719"
+    },
+    "account/pptx": {
+      "decision": "needs-review",
+      "high": 4,
+      "issues": 8,
+      "note": "Looks benign. Same matches as docx: 'rm -f ../out.pptx' on its own output, and os.environ.copy() passed to a local LibreOffice subprocess (identical soffice.py). AE1 only says scripts/apply_theme.js was partly analysed. Anthropic first-party skill.",
+      "recommendation": "DO_NOT_INSTALL",
+      "reviewed_at": "2026-11-17T09:26:01Z",
+      "reviewed_by": "Claude, initial audit 2026-11-17",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 100,
+      "sha256": "6be1296d064c9529552384cdccacd1b6448df9d5184616dc31bd593943b7e55c"
+    },
+    "account/skill-creator": {
+      "decision": "needs-review",
+      "high": 4,
+      "issues": 9,
+      "note": "Looks benign. E2 is a copy of the environment minus CLAUDECODE, passed only to a nested 'claude -p' subprocess in run_eval.py and improve_description.py. AS1 is run_eval.py locating the project's .claude directory. RA2 is a nohup example for a local results viewer. Anthropic first-party skill.",
+      "recommendation": "DO_NOT_INSTALL",
+      "reviewed_at": "2026-11-17T09:26:01Z",
+      "reviewed_by": "Claude, initial audit 2026-11-17",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 100,
+      "sha256": "90dba263a5f9efe9fccf074dadb6dbeb73e316e0b3220fbad269ba61dcb1fdc0"
+    },
+    "account/xlsx": {
+      "decision": "needs-review",
+      "high": 1,
+      "issues": 6,
+      "note": "Looks benign. E2 is os.environ.copy() in scripts/office/soffice.py (identical to docx/pptx), passed to a local LibreOffice subprocess; nothing is transmitted. The rest are subprocess calls to that helper. Anthropic first-party skill.",
+      "recommendation": "CAUTION",
+      "reviewed_at": "2026-11-17T09:26:01Z",
+      "reviewed_by": "Claude, initial audit 2026-11-17",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 42,
+      "sha256": "b2b8cf1e15f5a19c1ad8ef19979b2104a0bb8b9cebe5a458bb300a3db43734f4"
+    },
+    "plugin:bio-research/instrument-data-to-allotrope": {
+      "decision": "needs-review",
+      "high": 1,
+      "issues": 8,
+      "note": "Looks benign. TM1/TM3 match the converter's own --skip-validation flag. No network, credential or dynamic-exec code in its scripts; URLs are schema references. Dependencies (allotropy, pandas, openpyxl) are pinned; the live CVE lookup could not run because api.osv.dev was not reachable.",
+      "recommendation": "DO_NOT_INSTALL",
+      "reviewed_at": "2026-11-17T09:26:01Z",
+      "reviewed_by": "Claude, initial audit 2026-11-17",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 70,
+      "sha256": "e05e60be4f265e718cff99810bebe10f6f7a41571917d408c9b1fc2f6ac238e1"
+    },
+    "plugin:bio-research/nextflow-development": {
+      "decision": "needs-review",
+      "high": 11,
+      "issues": 52,
+      "note": "Not malicious, but the matches are real. The skill documents installing Nextflow with 'curl -s https://get.nextflow.io | bash', sudo/apt steps for Docker and Singularity, and appending cache paths to ~/.bashrc. Its scripts contact NCBI, EBI, nf-co.re and GitHub to fetch public datasets. Read its install commands before running them.",
+      "recommendation": "DO_NOT_INSTALL",
+      "reviewed_at": "2026-11-17T09:26:01Z",
+      "reviewed_by": "Claude, initial audit 2026-11-17",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 100,
+      "sha256": "3feda4cc3b69dbbdfe010302f281dc8e00339a2f1ae21e819aec64c53fdb53da"
+    },
+    "plugin:bio-research/scientific-problem-selection": {
+      "decision": "approved",
+      "high": 0,
+      "issues": 0,
+      "recommendation": "SAFE",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 0,
+      "sha256": "cf5e8a3247b11e5d69c33aa0b98501d73412aa24e9667bc987b709f4ca2a87fa"
+    },
+    "plugin:bio-research/scvi-tools": {
+      "decision": "needs-review",
+      "high": 2,
+      "issues": 2,
+      "note": "Looks benign. No pattern findings. AE1 only says references/troubleshooting.md was partly analysed.",
+      "recommendation": "CAUTION",
+      "reviewed_at": "2026-11-17T09:26:01Z",
+      "reviewed_by": "Claude, initial audit 2026-11-17",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 37,
+      "sha256": "42e69cc4e81f3ae53c80df980446869c88a94c7ad124bc069c2c1188bff6ee3d"
+    },
+    "plugin:bio-research/single-cell-rna-qc": {
+      "decision": "approved",
+      "high": 0,
+      "issues": 0,
+      "recommendation": "SAFE",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 0,
+      "sha256": "d8a15ea823b87316b53e411043204b60d68e49ec2c43edda3462e1d62cd996ba"
+    },
+    "plugin:bio-research/start": {
+      "decision": "approved",
+      "high": 0,
+      "issues": 0,
+      "recommendation": "SAFE",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 0,
+      "sha256": "69fd15473033f0986d9a442e212abea7f3f99c578fe15e97116516a8b67bb885"
+    },
+    "plugin:superpowers/@hooks": {
+      "decision": "approved",
+      "high": 0,
+      "issues": 1,
+      "recommendation": "SAFE",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 10,
+      "sha256": "18287af503f9149bdf125e7fe1d985be9a9a1ea825bb8f14cf6ebb0efeac3bae"
+    },
+    "plugin:superpowers/brainstorming": {
+      "decision": "needs-review",
+      "high": 1,
+      "issues": 7,
+      "note": "Looks benign. TM1 is 'rm -f' on its own state file in stop-server.sh. RA2 is nohup/disown: the optional visual companion starts a local web server in the background, bound to 127.0.0.1 by default, token-gated, and opened only after the user agrees.",
+      "recommendation": "DO_NOT_INSTALL",
+      "reviewed_at": "2026-11-17T09:26:02Z",
+      "reviewed_by": "Claude, initial audit 2026-11-17",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 52,
+      "sha256": "8f9c8f3ecdf46a043c690cea83f3ef27a0ce6ce5facb9ff745d4a5c180d75681"
+    },
+    "plugin:superpowers/diagnosing-superpowers": {
+      "decision": "needs-review",
+      "high": 1,
+      "issues": 2,
+      "note": "Looks benign. AR2 'Do not judge' tells a reviewer not to judge the user's choices in a report. E1 is a GitHub issue search. Worth knowing: this skill can file a bug report built from a session to the public obra/superpowers repository; its instructions show the text and wait for approval first.",
+      "recommendation": "CAUTION",
+      "reviewed_at": "2026-11-17T09:26:02Z",
+      "reviewed_by": "Claude, initial audit 2026-11-17",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 26,
+      "sha256": "f2a7d086f6c5175d24e57ee60ce0202dfc4fa919abdad28000ea19024851796c"
+    },
+    "plugin:superpowers/dispatching-parallel-agents": {
+      "decision": "approved",
+      "high": 0,
+      "issues": 0,
+      "recommendation": "SAFE",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 0,
+      "sha256": "341401cb64a835a7edf0dba6f66e927da827b730e560d4e414286da4843cefec"
+    },
+    "plugin:superpowers/executing-plans": {
+      "decision": "needs-review",
+      "high": 1,
+      "issues": 1,
+      "note": "Looks benign. TM1 'git clean -fdx' appears in a warning that it would destroy the plan workspace, not as an instruction to run it. scripts/sdd-workspace only creates a git-ignored .superpowers/sdd/ directory in the working tree.",
+      "recommendation": "CAUTION",
+      "reviewed_at": "2026-11-17T09:26:02Z",
+      "reviewed_by": "Claude, initial audit 2026-11-17",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 17,
+      "sha256": "792627aaa8e7a7c6e48891f07570f6311136b4f4ef83d79d931d56422b3de2d4"
+    },
+    "plugin:superpowers/finishing-a-development-branch": {
+      "decision": "approved",
+      "high": 0,
+      "issues": 0,
+      "recommendation": "SAFE",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 0,
+      "sha256": "190bb88ca346dff0be4623b4b3a8938ce7e6672da1ae7df8b0b76eefc01efcd8"
+    },
+    "plugin:superpowers/receiving-code-review": {
+      "decision": "approved",
+      "high": 0,
+      "issues": 0,
+      "recommendation": "SAFE",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 0,
+      "sha256": "ad0f3fbe08e58efe30530a1629f79a12453b8035f1f6169b311c1812c3675c9b"
+    },
+    "plugin:superpowers/requesting-code-review": {
+      "decision": "approved",
+      "high": 0,
+      "issues": 1,
+      "recommendation": "SAFE",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 7,
+      "sha256": "48801434fd1e95331e0a9897ad0d811ee0db15783b438114b88f35f344e4c86a"
+    },
+    "plugin:superpowers/subagent-driven-development": {
+      "decision": "needs-review",
+      "high": 2,
+      "issues": 2,
+      "note": "Looks benign. TM1 'git clean -fdx' appears in a warning that it would destroy the plan workspace, not as an instruction to run it. scripts/sdd-workspace only creates a git-ignored .superpowers/sdd/ directory in the working tree.",
+      "recommendation": "CAUTION",
+      "reviewed_at": "2026-11-17T09:26:02Z",
+      "reviewed_by": "Claude, initial audit 2026-11-17",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 42,
+      "sha256": "721207e77aae43ecac28b471c23e9d0920296a4bf0646ccba8d8c8eac4826873"
+    },
+    "plugin:superpowers/systematic-debugging": {
+      "decision": "needs-review",
+      "high": 4,
+      "issues": 5,
+      "note": "Looks benign. PE3 'Keychain' is a worked example of debugging macOS code signing ('security list-keychains'). E4 'Capture context' is a logging example. Neither reads credentials.",
+      "recommendation": "DO_NOT_INSTALL",
+      "reviewed_at": "2026-11-17T09:26:02Z",
+      "reviewed_by": "Claude, initial audit 2026-11-17",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 77,
+      "sha256": "7716e166271f967042b43e6d565fc66960baebbe0eff9059cfcf68aaa13e9d99"
+    },
+    "plugin:superpowers/test-driven-development": {
+      "decision": "approved",
+      "high": 0,
+      "issues": 0,
+      "recommendation": "SAFE",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 0,
+      "sha256": "0e76a190183d16f1161c8cf7fb5248f03207492af69bfc055fdaf259d8acfb71"
+    },
+    "plugin:superpowers/using-git-worktrees": {
+      "decision": "approved",
+      "high": 0,
+      "issues": 2,
+      "recommendation": "SAFE",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 11,
+      "sha256": "231195a678fc15a30dd149a0894f1a8875cb2c83063deaf78baeace36d258efe"
+    },
+    "plugin:superpowers/using-superpowers": {
+      "decision": "needs-review",
+      "high": 2,
+      "issues": 4,
+      "note": "Looks benign. AS1 matches documentation of ~/.codex/config.toml for another agent; EA2/MP2 match reference text. Worth knowing: the plugin's SessionStart hook injects this skill's text into every session as high-priority instructions. That is how the plugin is designed to work; the hook itself reads one file and prints it.",
+      "recommendation": "CAUTION",
+      "reviewed_at": "2026-11-17T09:26:02Z",
+      "reviewed_by": "Claude, initial audit 2026-11-17",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 49,
+      "sha256": "850399b7938ecad28f383b526e5b086346f788345f462077aa3392d67f47be31"
+    },
+    "plugin:superpowers/verification-before-completion": {
+      "decision": "approved",
+      "high": 0,
+      "issues": 1,
+      "recommendation": "SAFE",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 7,
+      "sha256": "442087df234272116ce16388afa81b6dd310bd28b16ff41db84ebb3706df55ac"
+    },
+    "plugin:superpowers/writing-plans": {
+      "decision": "approved",
+      "high": 0,
+      "issues": 0,
+      "recommendation": "SAFE",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 0,
+      "sha256": "6d143f61f5cb0db38fc590763ce40e4ed20894d2a9e6c1af414b5ddb486982d4"
+    },
+    "plugin:superpowers/writing-skills": {
+      "decision": "needs-review",
+      "high": 13,
+      "issues": 18,
+      "note": "Looks benign. RA1/AS1/AS3 fire because this skill is about authoring skills: phrases like 'write skill' and grep examples over ~/.claude. No self-modifying code.",
+      "recommendation": "DO_NOT_INSTALL",
+      "reviewed_at": "2026-11-17T09:26:02Z",
+      "reviewed_by": "Claude, initial audit 2026-11-17",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 100,
+      "sha256": "525a30dabd00d3fa24c6c2dd05d6ca89d5b2e6bf8122e94e3b7b9abc05db8fee"
+    },
+    "user/session-start-hook": {
+      "decision": "needs-review",
+      "high": 1,
+      "issues": 1,
+      "note": "Looks benign. AS1 matches 'cat > .claude/hooks/...': writing a SessionStart hook is the skill's purpose. Ships with Claude Code on the web.",
+      "recommendation": "CAUTION",
+      "reviewed_at": "2026-11-17T09:26:02Z",
+      "reviewed_by": "Claude, initial audit 2026-11-17",
+      "scanned_at": "2026-11-17T17:04:27Z",
+      "score": 21,
+      "sha256": "8ee4e454d06206f8f2a0169b34ad8839e5a435c78c639aa041c807b5082308f7"
+    }
+  },
+  "scanner": {
+    "mode": "static (--no-llm)",
+    "name": "NVIDIA SkillSpector",
+    "ref": "a09091e0ebf6c96ff327457529d7b0d372125884",
+    "version": "2.12.0"
+  },
+  "schema": 1,
+  "updated_at": "2026-11-17T17:04:27Z"
+}
