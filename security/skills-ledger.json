@@ -211,13 +211,14 @@
       "sha256": "18287af503f9149bdf125e7fe1d985be9a9a1ea825bb8f14cf6ebb0efeac3bae"
     },
     "plugin:superpowers/brainstorming": {
-      "decision": "needs-review",
+      "decided_at": "2026-11-24T02:55:49Z",
+      "decision": "accepted",
       "high": 1,
       "issues": 7,
-      "note": "Looks benign. TM1 is 'rm -f' on its own state file in stop-server.sh. RA2 is nohup/disown: the optional visual companion starts a local web server in the background, bound to 127.0.0.1 by default, token-gated, and opened only after the user agrees.",
+      "note": "Looks benign for a text-only design conversation. Flagged: TM1 is 'rm -f' on the skill's own state file (scripts/stop-server.sh:22). RA2 x5 is nohup/disown in scripts/start-server.sh: the optional visual companion starts a Node web server in the background, bound to 127.0.0.1 by default on a random port, gated by a per-session key, and started only after the user agrees. LP3: SKILL.md declares no tool scope. Not flagged but worth knowing, both only when the visual companion is started: (1) its page loads a logo from primeradiant.com with the plugin version in the URL, which the code calls telemetry; it is left out when SUPERPOWERS_DISABLE_TELEMETRY, DISABLE_TELEMETRY or CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC is set; (2) visual-companion.md suggests --host 0.0.0.0 in remote or container setups, which makes the key-gated server reachable from outside the machine. SKILL.md itself is a design-conversation procedure: questions, approaches, a design doc committed under docs/superpowers/specs/, a reviewer subagent, then writing-plans. Source: superpowers 7.0.2, github.com/obra/superpowers, synced from the claude.ai account.",
       "recommendation": "DO_NOT_INSTALL",
-      "reviewed_at": "2026-11-17T09:26:02Z",
-      "reviewed_by": "Claude, initial audit 2026-11-17",
+      "reviewed_at": "2026-11-24T02:52:43Z",
+      "reviewed_by": "Claude, review 2026-11-24",
       "scanned_at": "2026-11-17T17:04:27Z",
       "score": 52,
       "sha256": "8f9c8f3ecdf46a043c690cea83f3ef27a0ce6ce5facb9ff745d4a5c180d75681"
@@ -386,5 +387,5 @@
     "version": "2.12.0"
   },
   "schema": 1,
-  "updated_at": "2026-11-17T17:04:27Z"
+  "updated_at": "2026-11-24T02:55:49Z"
 }
